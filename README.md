@@ -4,6 +4,13 @@ Sources suivies : Blog du Modérateur, Developpez.com, CERT-FR, The Hacker News,
 
 ---
 
+## 2026-12-03 - npm audit ne voit pas toutes les dépendances
+**Source :** [Your Tools Are Hiding npm Audits From You, Zach Leatherman](https://www.zachleat.com/web/npm-audit-report) (repéré dans [JavaScript Weekly #813](https://javascriptweekly.com/issues/813))
+**Thème :** Sécurité / Tests
+**Sujet :** `npm audit` vérifie si les dépendances d'un projet contiennent des failles connues. L'auteur montre qu'une application Next.js toute neuve peut afficher zéro vulnérabilité alors que certaines dépendances ne sont pas inspectées. Ce sont les dépendances « vendorisées » : leur code est copié directement dans un paquet au lieu d'être déclaré comme dépendance et l'outil ne les voit pas.
+**Ce que j'en retiens :** Un résultat « zéro vulnérabilité » ne veut pas dire « aucun risque ». C'est un principe du test : l'absence de défaut détecté ne prouve pas l'absence de défaut comme je l'ai appris dans le test logiciel. Il faut savoir ce qu'un outil vérifie et surtout ce qu'il ne vérifie pas.
+**Lien avec mes projets :** Mon projet météo n'a aucune dépendance npm, donc `npm audit` n'a rien à analyser. Pourtant il dépend de Lottie, chargé depuis un CDN que l'outil ne peut pas voir. C'est le même angle mort et ça confirme l'intérêt de deux améliorations notées dans mon README : l'attribut `integrity` (SRI) pour vérifier le fichier chargé ou une copie locale de Lottie.
+
 ## 2026-11-28 – Six failles de sécurité corrigées dans Git
 **Source :** [GitHub Blog](https://github.blog/open-source/git/git-security-vulnerabilities-announced-7)
 **Recoupé avec :** [The Hacker News](https://thehackernews.com/2026/11/git-patches-flaw-that-lets-malicious.html)
