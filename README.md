@@ -4,6 +4,15 @@ Sources suivies : Blog du Modérateur, Developpez.com, CERT-FR, The Hacker News,
 
 ---
 
+## 2026-12-04 - Les 10 erreurs de l'IA en développement web
+**Source :** [Top 10 things AI gets wrong in web development, Philip Walton (Chrome for Developers)](https://developer.chrome.com/blog/top-10-things-ai-gets-wrong-in-web-dev) (repéré dans [JavaScript Weekly #811](https://javascriptweekly.com/issues/811))
+**Thème :** Tendances / Sécurité / Accessibilité
+**Sujet :** L'équipe Chrome teste régulièrement les agents de code IA. Sans aide, ils ne réussissent qu'environ 50 % des vérifications de bonnes pratiques et moins de la moitié des contrôles de sécurité. Avec Modern Web Guidance, un ensemble de règles que Google intègre aux agents, le taux monte à environ 90 %. L'article liste les dix domaines les plus problématiques : gestion du focus au clavier, animations, formulaires, mode sombre, performance, protection contre le XSS ou encore passkeys. Dans chaque cas l'IA reprend des techniques dépassées au lieu des fonctionnalités modernes du navigateur.
+**Ce que j'en retiens :** Même les modèles les plus récents ne suivent pas les bonnes pratiques de façon fiable. Le code généré par l'IA doit être relu et vérifié comme n'importe quel code, surtout en sécurité et en accessibilité. Les outils progressent, mais la responsabilité reste celle du développeur.
+**Lien avec mes projets :** J'ai utilisé l'IA comme tuteur sur mon projet météo, et j'ai déjà dû la corriger sur un code météo de la norme OMM. Deux points de l'article concernent directement mon projet. Les animations devraient respecter `prefers-reduced-motion` : c'est une amélioration déjà notée dans mon README. Et j'utilise des unités `vh`, que l'article déconseille au profit de `dvh` et `svh` sur mobile ; sur un écran fixe de transport, le problème ne se pose pas. Pour le XSS `textContent` évite d'insérer du HTML donc je n'ai pas besoin de nettoyer les données.
+
+---
+
 ## 2026-12-03 - npm audit ne voit pas toutes les dépendances
 **Source :** [Your Tools Are Hiding npm Audits From You, Zach Leatherman](https://www.zachleat.com/web/npm-audit-report) (repéré dans [JavaScript Weekly #813](https://javascriptweekly.com/issues/813))
 **Thème :** Sécurité / Tests
